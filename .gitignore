@@ -1,0 +1,28 @@
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build and test outputs
+/build/
+/dist/
+/out/
+/coverage/
+/.pytest_cache/
+/.mypy_cache/
+/.ruff_cache/
+/__pycache__/
+*.py[cod]
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
