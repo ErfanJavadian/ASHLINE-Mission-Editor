@@ -7,6 +7,8 @@ This folder contains the project's durable product and engineering decisions.
 - [Architecture overview](architecture/overview.md)
 - [Mission domain model](specifications/mission-domain-model.md)
 - [Quality gates](quality/acceptance-criteria.md)
+- [Project-governing principles](quality/project-governing-principles.md)
+- [Architecture audit 001](quality/architecture-audit-001.md)
 
 ## Documentation conventions
 
@@ -16,3 +18,5 @@ This folder contains the project's durable product and engineering decisions.
 - **Deferred:** intentionally postponed.
 
 A proposal must never silently become an approved requirement.
+
+The project-wide quality rule is mandatory: quality must not be traded for speed. See the governing-principles document for its operational requirements.
