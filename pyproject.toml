@@ -1,0 +1,9 @@
+[project]
+name = "ashline-ai-studio-bridge"
+version = "0.1.0"
+description = "Local authenticated bridge for the ASHLINE AI STUDIO Godot editor plugin"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

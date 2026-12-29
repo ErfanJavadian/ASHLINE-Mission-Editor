@@ -1,78 +1,55 @@
-# ASHLINE Mission Editor
+# ASHLINE AI STUDIO
 
-**Status:** Architecture and repository foundation  
-**Project type:** Dedicated mission-authoring tool for the ASHLINE game  
-**Current stage:** Pre-implementation  
-**Product direction:** Hybrid authoring environment with future game-engine integration  
-**Target engine:** Not selected
+A modular, Godot 4-focused AI game-development platform. This repository starts with a safe editor-plugin shell and a small authenticated local Python bridge. It is an engineering foundation, not yet an autonomous game-making agent.
 
-## Purpose
+## Current milestone
 
-ASHLINE Mission Editor is intended to become a dedicated authoring environment for designing, organizing, validating, and testing game missions.
-
-The product direction is hybrid: a dedicated mission-authoring workflow is combined with later integration into the selected ASHLINE game engine. The exact editor interface, engine, adapter API, and runtime responsibilities remain open until they are evaluated and approved.
-
-The tool should let developers describe mission structure and behavior through explicit data and visual workflows, rather than requiring every mission change to be implemented directly in gameplay code.
-
-## Product principles
-
-1. **Mission logic first:** represent objectives, events, conditions, dependencies, and outcomes clearly.
-2. **Validation before execution:** detect missing references, unreachable objectives, invalid transitions, and inconsistent mission definitions.
-3. **Engine-independent core:** keep the mission model separate from any specific game engine; connect it through a deliberate integration boundary.
-4. **Inspectability and testability:** mission definitions should be readable, versionable, diffable, and suitable for automated tests.
-5. **Incremental scope:** build a small, reliable foundation before adding advanced visual editing or runtime integration.
-6. **No unsupported assumptions:** unresolved design and technical decisions must remain documented as open questions.
-7. **Quality over schedule:** never lower the quality standard merely to finish sooner. When necessary, reduce or defer scope instead. See [the project-governing principles](docs/quality/project-governing-principles.md).
-
-## ASHLINE-specific mission constraints
-
-The mission-authoring model must preserve the approved direction of ASHLINE:
-
-- the main story follows a linear progression;
-- player freedom is expressed mainly through approaches, methods, exploration, and bounded optional activities;
-- optional activities must not accidentally block or invalidate the main mission;
-- a branching main narrative must not be assumed unless separately designed and approved.
-
-These are game-design constraints. Their exact representation in the data model still requires detailed specification.
-
-## Initial milestone
-
-The first milestone is a reliable mission-definition foundation:
-
-- a documented, versioned mission data model;
-- clearly defined objective, event, condition, and transition behavior;
-- representation of the linear main progression and bounded optional activities;
-- validation rules with actionable diagnostics;
-- representative sample mission data;
-- automated tests for the model and validator.
-
-A particular graph-canvas design, exact desktop/embedded UI form, selected engine, engine plugin, and runtime implementation are not yet approved. The hybrid product direction is approved at a high level; its technical boundaries still require design.
+**Milestone 0 — foundation:** repository governance, a Godot EditorPlugin dock, a loopback-only authenticated Python bridge, and automated bridge tests.
 
 ## Repository map
 
-- `docs/product/` — product vision and scope
-- `docs/architecture/` — system boundaries and technical architecture
-- `docs/specifications/` — mission data model and behavior specifications
-- `docs/quality/` — governing principles, quality gates, and audit records
-- `src/` — future implementation
-- `tests/` — automated tests
-- `examples/` — illustrative mission definitions
-- `assets/` — editor resources, when needed
+- `godot/addons/ashline_ai_studio/` — Godot EditorPlugin.
+- `server/` — Python bridge service.
+- `tests/` — automated Python tests.
+- `docs/` — architecture, security, roadmap, and verification policy.
 
-## Development rules
+## Requirements
 
-- Keep approved requirements separate from proposals.
-- Record important decisions and their rationale.
-- Do not select an engine, framework, or language without a documented evaluation.
-- Every implemented feature must have tests and acceptance criteria.
-- Perform a rigorous review after every meaningful stage.
-- Never bypass a quality gate to save time; change the scope or plan instead.
-- Do not mark a milestone complete until its review has passed.
+- Godot 4.x (target the installed 4.8 editor; verify minor-version compatibility in Godot before release).
+- Python 3.11+ for the bridge and tests.
+- No third-party Python runtime dependencies in the initial bridge.
 
-## Current limitations
+## Run bridge tests
 
-This repository is being prepared before the target game engine and development environment have been selected. The initial work therefore focuses on architecture, requirements, data contracts, and validation design—not engine-specific code.
+```bash
+python -m unittest discover -s tests -v
+```
 
-## Language
+## Run the bridge
 
-The project may use English identifiers and technical terminology in code. Product and architecture documentation can be maintained in Persian where that best supports the project owner and contributors.
+Generate a private token and start the server:
+
+```bash
+python -c "import secrets,pathlib; p=pathlib.Path('.bridge_token'); p.write_text(secrets.token_hex(32)); p.chmod(0o600)"
+export ASHLINE_BRIDGE_TOKEN="$(cat .bridge_token)"
+python -m server.bridge_server
+```
+
+The bridge binds only to `127.0.0.1`. Never commit `.bridge_token` or expose this development bridge to a network interface.
+
+## Install the Godot plugin
+
+Copy `godot/addons/ashline_ai_studio/` into a Godot project's `addons/ashline_ai_studio/`, then enable **ASHLINE AI STUDIO** under Project → Project Settings → Plugins. The first milestone provides a dock shell and read-only project overview; it does not yet execute agent-generated edits.
+
+## Engineering rules
+
+1. Inspect before modifying; preserve existing project behavior by default.
+2. Define acceptance criteria before implementation.
+3. Keep changes small, reversible, and reviewable.
+4. Test code and integration; report exactly what was and was not tested.
+5. Never claim Godot runtime validation unless the editor actually ran the plugin.
+6. Require explicit approval for destructive or broad file changes.
+7. Treat model output, project files, and tool results as untrusted input.
+8. Persist task state before long-running work; resume safely after interruption.
+
+See `docs/ARCHITECTURE.md`, `docs/SECURITY.md`, and `docs/ROADMAP.md`.
